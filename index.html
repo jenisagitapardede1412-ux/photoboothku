@@ -241,26 +241,24 @@
       transform: translateY(-2px);
     }
 
-    .btn-light {
-      background: #f5eadb;
+    .btn-secondary {
+      background: #f4eadb;
       color: var(--brown);
-      border: 1px solid var(--border);
     }
 
-    .camera-actions {
+    .camera-actions,
+    .result-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 17px;
+      margin-top: 14px;
     }
 
-    .camera-actions .btn {
-      width: 100%;
-    }
+    /* STATUS */
 
     .status {
-      min-height: 20px;
       margin-top: 12px;
+      min-height: 18px;
       text-align: center;
       color: var(--muted);
       font-size: 12px;
@@ -286,103 +284,214 @@
     }
 
     .photo-list {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #f7ead7;
-      border: 1px solid var(--border);
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 18px;
+      padding: 54px 24px 28px;
+      border-radius: 16px;
+      border: 1px solid #dfc7a8;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 18%, rgba(255,255,255,.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 78%, rgba(184,137,89,.22) 0 4px, transparent 5px),
+        repeating-linear-gradient(45deg, rgba(183,126,104,.035) 0 2px, transparent 2px 9px),
+        linear-gradient(145deg, #fff5e5, #f0ddc5);
+      box-shadow: inset 0 0 0 7px rgba(255,255,255,.35);
+    }
+
+    .photo-list::before,
+    .photo-list::after {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      font-family: Georgia, serif;
+      line-height: 1;
+      text-shadow: 0 2px 5px rgba(104,72,43,.12);
+    }
+
+    .photo-list::before {
+      content: "✿  ✧  ♡";
+      top: 12px;
+      left: 16px;
+      color: #b87968;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing: 5px;
+      transform: rotate(-7deg);
+    }
+
+    .photo-list::after {
+      content: "✦  ❀  ✦";
+      right: 14px;
+      bottom: 8px;
+      color: #b58b52;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 5px;
+      transform: rotate(7deg);
     }
 
     .photo-item {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 9px;
-      align-items: center;
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: stretch;
+      padding: 7px;
+      border: 1px solid rgba(190,153,112,.65);
+      border-radius: 11px;
+      background: rgba(255,253,247,.88);
+      box-shadow: 0 4px 12px rgba(105,75,43,.10);
+    }
+
+    /* Slot terakhir berada di tengah jika jumlah foto ganjil */
+    .photo-item-centered {
+      grid-column: 1 / -1;
+      width: calc((100% - 18px) / 2);
+      justify-self: center;
+    }
+
+    .photo-item::before {
+      content: "✧";
+      position: absolute;
+      z-index: 2;
+      top: -15px;
+      left: -12px;
+      color: #bd806d;
+      font-size: 27px;
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+
+    .photo-item:nth-child(even)::before {
+      content: "♡";
+      left: auto;
+      right: -12px;
+      color: #bd965d;
     }
 
     .photo-slot {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      border: 1px dashed #c9ae8d;
+      border: 1px solid #d7c09f;
       border-radius: 6px;
       background: #eadbc5;
       color: #a58a69;
       font-family: 'Fraunces', serif;
-      font-size: 23px;
+      font-size: clamp(24px, 3vw, 34px);
     }
 
     .photo-slot img {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      background: #e9dfd1;
+      object-fit: cover;
+      font-size: 100px;
+      font-weight: 700;
+      text-shadow: 0 3px 15px #493522;
+      z-index: 1;
+    }
+
+    .slot-corner {
+      position: absolute;
+      z-index: 2;
+      color: #fff8e9;
+      font-size: 24px;
+      text-shadow: 0 2px 5px rgba(105,75,43,.25);
+      pointer-events: none;
+    }
+
+    .slot-corner.tl {
+      top: 8px;
+      left: 10px;
+    }
+
+    .slot-corner.br {
+      right: 9px;
+      bottom: 7px;
     }
 
     .retake-btn {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: white;
-      color: var(--brown);
-      font-size: 11px;
+      width: 100%;
+      padding: 10px 8px;
+      border: 1px solid #eadbc5;
+      border-radius: 9px;
+      background: rgba(255,255,255,.8);
+      color: #927e68;
       cursor: pointer;
-      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .retake-btn:hover:not(:disabled) {
+      background: #fff0dc;
+      color: var(--brown-dark);
     }
 
     .retake-btn:disabled {
-      opacity: .4;
+      opacity: .5;
       cursor: not-allowed;
     }
 
     .strip-footer {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #a58a69;
+      font-size: 9px;
+      letter-spacing: 2px;
       padding-top: 8px;
-      text-align: center;
-      color: #997b59;
+    }
+
+    /* HITUNG MUNDUR DI SLOT FOTO */
+
+    .capture-overlay {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      background: rgba(66, 47, 31, .42);
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,.3);
       font-family: 'Fraunces', serif;
-      font-size: 13px;
-      letter-spacing: 3px;
     }
 
-    .result-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 15px;
+    .capture-overlay.active {
+      display: flex;
     }
 
-    .result-actions button {
-      width: 100%;
+    .capture-number {
+      font-size: clamp(48px, 8vw, 76px);
+      line-height: 1;
     }
 
-    footer {
-      padding: 25px 0 5px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
+    .capture-caption {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
     }
 
-    /* HITUNG MUNDUR */
+    /* HASIL DOWNLOAD */
 
     .countdown {
       position: absolute;
+      z-index: 10;
       inset: 0;
       display: none;
       justify-content: center;
       align-items: center;
-      background: rgba(40, 30, 20, .15);
+      background: rgba(40,30,20,.25);
       color: white;
       font-family: 'Fraunces', serif;
-      font-size: 100px;
-      font-weight: 700;
-      text-shadow: 0 3px 15px #493522;
-      z-index: 5;
+      font-size: 90px;
+      text-shadow: 0 3px 15px rgba(0,0,0,.35);
     }
 
     .countdown.show {
@@ -396,6 +505,10 @@
     }
 
     @media(max-width: 420px) {
+      body {
+        padding: 16px 10px;
+      }
+
       .panel {
         padding: 14px;
       }
@@ -406,7 +519,21 @@
       }
 
       .photo-list {
-        padding: 10px;
+        padding: 46px 13px 24px;
+        gap: 18px 12px;
+      }
+
+      .photo-item {
+        padding: 5px;
+      }
+
+      .photo-item-centered {
+        width: calc((100% - 12px) / 2);
+      }
+
+      .retake-btn {
+        font-size: 10px;
+        padding: 7px 4px;
       }
     }
   </style>
@@ -425,547 +552,659 @@
 
       <!-- PANEL KAMERA -->
       <div class="panel">
-        <div class="panel-title">📷 Kamera Photobooth</div>
+        <h2 class="panel-title">📷 Camera Studio</h2>
 
         <div class="camera-frame">
-          <video id="video" autoplay playsinline muted></video>
-          <canvas id="previewCanvas" width="1200" height="900"></canvas>
+          <video id="video" autoplay playsinline></video>
+          <canvas id="previewCanvas"></canvas>
 
           <div class="camera-placeholder" id="cameraPlaceholder">
             <div class="camera-icon">📸</div>
-            <strong>Kamera belum aktif</strong>
             <p>Aktifkan kamera untuk mulai berfoto</p>
           </div>
 
-          <div class="camera-label" id="cameraLabel">VINTAGE BOOTH</div>
+          <div class="camera-label">LIVE CAMERA</div>
           <div class="countdown" id="countdown"></div>
         </div>
 
         <div class="settings">
           <div class="setting">
-            <label for="photoCount">Jumlah foto</label>
+            <label for="photoCount">Jumlah Foto</label>
             <select id="photoCount">
               <option value="2">2 Foto</option>
-              <option value="3" selected>3 Foto</option>
-              <option value="4">4 Foto</option>
+              <option value="3">3 Foto</option>
+              <option value="4" selected>4 Foto</option>
               <option value="5">5 Foto</option>
               <option value="6">6 Foto</option>
             </select>
           </div>
 
           <div class="setting">
-            <label for="countdownTime">Hitung mundur</label>
-            <select id="countdownTime">
-              <option value="3" selected>3 Detik</option>
-              <option value="5">5 Detik</option>
-              <option value="7">7 Detik</option>
+            <label for="timerSelect">Timer</label>
+            <select id="timerSelect">
+              <option value="3">3 Detik</option>
+              <option value="5" selected>5 Detik</option>
+              <option value="10">10 Detik</option>
             </select>
           </div>
         </div>
 
         <div class="filters">
-          <button class="filter-btn active" data-filter="none">Normal</button>
-          <button class="filter-btn" data-filter="sepia(.65) contrast(1.08) saturate(1.1)">Vintage</button>
-          <button class="filter-btn" data-filter="grayscale(1)">Mono</button>
-          <button class="filter-btn" data-filter="sepia(.25) saturate(1.5) brightness(1.05)">Warm</button>
-          <button class="filter-btn" data-filter="grayscale(.8) contrast(1.3)">Noir</button>
+          <button class="filter-btn active" data-filter="none">Original</button>
+          <button class="filter-btn" data-filter="sepia">Sepia</button>
+          <button class="filter-btn" data-filter="grayscale">B&W</button>
+          <button class="filter-btn" data-filter="vintage">Vintage</button>
+          <button class="filter-btn" data-filter="warm">Warm</button>
         </div>
 
         <div class="camera-actions">
-          <button class="btn btn-primary" id="activateBtn">Aktifkan Kamera</button>
-          <button class="btn btn-light" id="shootBtn" disabled>Mulai Foto</button>
+          <button class="btn btn-secondary" id="startCameraBtn">
+            Aktifkan Kamera
+          </button>
+          <button class="btn btn-primary" id="captureBtn" disabled>
+            ✨ Mulai Foto
+          </button>
         </div>
 
-        <p class="status" id="status">Aktifkan kamera terlebih dahulu</p>
+        <div class="status" id="status">
+          Kamera belum diaktifkan
+        </div>
       </div>
 
       <!-- PANEL HASIL -->
       <div class="panel">
         <div class="result-heading">
-          <div class="panel-title" style="margin:0">Hasil Photo Strip</div>
-          <div class="counter" id="counter">0 / 3</div>
+          <h2 class="panel-title">♡ Your Memories</h2>
+          <span class="counter" id="counter">0 / 4</span>
         </div>
 
         <div class="photo-list" id="photoList"></div>
 
         <div class="result-actions">
-          <button class="btn btn-primary" id="downloadBtn" disabled>
-            Simpan Photo Strip
+          <button class="btn btn-secondary" id="resetBtn">
+            ↻ Ulangi Semua
           </button>
-          <button class="btn btn-light" id="resetBtn">
-            Ulangi Semua
+          <button class="btn btn-primary" id="downloadBtn" disabled>
+            ↓ Simpan Hasil
           </button>
         </div>
       </div>
 
     </section>
-
-    <footer>
-      © <span id="year"></span> Vintage Booth · Made with ♥
-    </footer>
   </main>
 
   <script>
-    (() => {
-      'use strict';
+    const video = document.getElementById('video');
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
 
-      const video = document.getElementById('video');
-      const previewCanvas = document.getElementById('previewCanvas');
-      const previewCtx = previewCanvas.getContext('2d');
+    const cameraPlaceholder = document.getElementById('cameraPlaceholder');
+    const photoCount = document.getElementById('photoCount');
+    const timerSelect = document.getElementById('timerSelect');
 
-      const cameraPlaceholder = document.getElementById('cameraPlaceholder');
-      const activateBtn = document.getElementById('activateBtn');
-      const shootBtn = document.getElementById('shootBtn');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const resetBtn = document.getElementById('resetBtn');
+    const startCameraBtn = document.getElementById('startCameraBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
 
-      const photoList = document.getElementById('photoList');
-      const photoCount = document.getElementById('photoCount');
-      const countdownTime = document.getElementById('countdownTime');
-      const countdownEl = document.getElementById('countdown');
+    const photoList = document.getElementById('photoList');
+    const counter = document.getElementById('counter');
+    const status = document.getElementById('status');
+    const countdownDisplay = document.getElementById('countdown');
 
-      const counter = document.getElementById('counter');
-      const status = document.getElementById('status');
+    const state = {
+      stream: null,
+      cameraReady: false,
+      shooting: false,
+      filter: 'none',
+      photos: [],
+      animationId: null
+    };
 
-      const CONFIG = {
-        width: 1200,
-        height: 900,
-        stripWidth: 600,
-        padding: 24,
-        gap: 16,
-        footerHeight: 75
-      };
+    const sleep = ms =>
+      new Promise(resolve => setTimeout(resolve, ms));
 
-      const state = {
-        stream: null,
-        cameraReady: false,
-        shooting: false,
-        filter: 'none',
-        photos: [],
-        animationId: null
-      };
+    function totalPhotos() {
+      return Number(photoCount.value);
+    }
 
-      const sleep = ms =>
-        new Promise(resolve => setTimeout(resolve, ms));
+    function setStatus(message) {
+      status.textContent = message;
+    }
 
-      function totalPhotos() {
-        return Number(photoCount.value);
-      }
+    function updateCounter() {
+      const count = state.photos.filter(Boolean).length;
+      counter.textContent = `${count} / ${totalPhotos()}`;
+      downloadBtn.disabled = count !== totalPhotos();
+    }
 
-      function setStatus(message) {
-        status.textContent = message;
-      }
+    /* Semua slot tampil dalam grid dua kolom */
+    function renderSlots() {
+      const total = totalPhotos();
+      photoList.innerHTML = '';
 
-      function updateCounter() {
-        const count = state.photos.filter(Boolean).length;
-        counter.textContent = `${count} / ${totalPhotos()}`;
-        downloadBtn.disabled = count !== totalPhotos();
-      }
+      for (let i = 0; i < total; i++) {
+        const item = document.createElement('div');
+        item.className = 'photo-item';
 
-      /* Membuat semua slot foto langsung terlihat */
-      function renderSlots() {
-        const total = totalPhotos();
-
-        photoList.innerHTML = '';
-
-        for (let i = 0; i < total; i++) {
-          const item = document.createElement('div');
-          item.className = 'photo-item';
-
-          const slot = document.createElement('div');
-          slot.className = 'photo-slot';
-          slot.id = `slot-${i}`;
-
-          if (state.photos[i]) {
-            const img = document.createElement('img');
-            img.src = state.photos[i];
-            img.alt = `Foto ${i + 1}`;
-            slot.appendChild(img);
-          } else {
-            slot.textContent = i + 1;
-          }
-
-          const retake = document.createElement('button');
-          retake.className = 'retake-btn';
-          retake.textContent = '↻ Foto ulang';
-          retake.disabled = !state.cameraReady || state.shooting;
-
-          retake.addEventListener('click', () => retakePhoto(i));
-
-          item.appendChild(slot);
-          item.appendChild(retake);
-          photoList.appendChild(item);
+        // Jika jumlah foto ganjil, slot terakhir berada di tengah
+        if (total % 2 !== 0 && i === total - 1) {
+          item.classList.add('photo-item-centered');
         }
 
-        const footer = document.createElement('div');
-        footer.className = 'strip-footer';
-        footer.textContent = '✦ VINTAGE BOOTH ✦';
-        photoList.appendChild(footer);
+        const slot = document.createElement('div');
+        slot.className = 'photo-slot';
+        slot.id = `slot-${i}`;
 
-        updateCounter();
-      }
-
-      /* Menghitung area crop kamera menjadi 4:3 */
-      function getCameraCrop() {
-        const vw = video.videoWidth;
-        const vh = video.videoHeight;
-
-        if (!vw || !vh) {
-          return { sx: 0, sy: 0, sw: 0, sh: 0 };
-        }
-
-        const targetRatio = 4 / 3;
-        const sourceRatio = vw / vh;
-
-        let sx = 0;
-        let sy = 0;
-        let sw = vw;
-        let sh = vh;
-
-        if (sourceRatio > targetRatio) {
-          sw = vh * targetRatio;
-          sx = (vw - sw) / 2;
-        } else if (sourceRatio < targetRatio) {
-          sh = vw / targetRatio;
-          sy = (vh - sh) / 2;
-        }
-
-        return { sx, sy, sw, sh };
-      }
-
-      /* Preview kamera dan hasil foto menggunakan crop yang sama */
-      function drawCameraFrame(ctx, canvas) {
-        if (!state.cameraReady || video.readyState < 2) return;
-
-        const crop = getCameraCrop();
-
-        ctx.save();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        ctx.filter = state.filter;
-
-        // Mirror kiri-kanan agar seperti kamera selfie
-        ctx.translate(canvas.width, 0);
-        ctx.scale(-1, 1);
-
-        ctx.drawImage(
-          video,
-          crop.sx,
-          crop.sy,
-          crop.sw,
-          crop.sh,
-          0,
-          0,
-          canvas.width,
-          canvas.height
-        );
-
-        ctx.restore();
-      }
-
-      function renderPreview() {
-        if (!state.cameraReady) return;
-
-        drawCameraFrame(previewCtx, previewCanvas);
-
-        state.animationId = requestAnimationFrame(renderPreview);
-      }
-
-      /* Aktifkan kamera */
-      async function activateCamera() {
-        try {
-          activateBtn.disabled = true;
-          setStatus('Meminta izin kamera...');
-
-          if (!navigator.mediaDevices?.getUserMedia) {
-            throw new Error('Browser tidak mendukung kamera. Gunakan HTTPS atau localhost.');
-          }
-
-          state.stream = await navigator.mediaDevices.getUserMedia({
-            audio: false,
-            video: {
-              facingMode: 'user',
-              width: { ideal: 1920 },
-              height: { ideal: 1080 }
-            }
-          });
-
-          video.srcObject = state.stream;
-          await video.play();
-
-          state.cameraReady = true;
-
-          cameraPlaceholder.classList.add('hidden');
-          activateBtn.disabled = true;
-          activateBtn.textContent = 'Kamera Aktif';
-
-          shootBtn.disabled = false;
-
-          renderSlots();
-          renderPreview();
-
-          setStatus('Kamera siap! Pilih filter lalu mulai foto.');
-
-        } catch (error) {
-          console.error(error);
-
-          setStatus(
-            error.message ||
-            'Kamera tidak bisa diakses. Periksa izin kamera browser.'
-          );
-
-          activateBtn.disabled = false;
-        }
-      }
-
-      /* Ambil foto dengan ukuran dan rasio yang sama dengan preview */
-      function captureFrame() {
-        const canvas = document.createElement('canvas');
-
-        canvas.width = CONFIG.width;
-        canvas.height = CONFIG.height;
-
-        const ctx = canvas.getContext('2d');
-
-        drawCameraFrame(ctx, canvas);
-
-        return canvas.toDataURL('image/png');
-      }
-
-      async function countdown() {
-        const seconds = Number(countdownTime.value);
-
-        for (let i = seconds; i >= 1; i--) {
-          countdownEl.textContent = i;
-          countdownEl.classList.add('show');
-
-          await sleep(800);
-        }
-
-        countdownEl.classList.remove('show');
-      }
-
-      function captureToSlot(index) {
-        state.photos[index] = captureFrame();
-
-        const slot = document.getElementById(`slot-${index}`);
-
-        if (slot) {
+        if (state.photos[i]) {
           const img = document.createElement('img');
-          img.src = state.photos[index];
-          img.alt = `Foto ${index + 1}`;
-
-          slot.replaceChildren(img);
+          img.src = state.photos[i];
+          img.alt = `Foto ${i + 1}`;
+          slot.appendChild(img);
+        } else {
+          slot.textContent = String(i + 1).padStart(2, '0');
         }
 
-        updateCounter();
+        const cornerA = document.createElement('span');
+        cornerA.className = 'slot-corner tl';
+        cornerA.textContent = '✧';
+
+        const cornerB = document.createElement('span');
+        cornerB.className = 'slot-corner br';
+        cornerB.textContent = '♡';
+
+        slot.append(cornerA, cornerB);
+
+        const overlay = document.createElement('div');
+        overlay.className = 'capture-overlay';
+        overlay.id = `capture-overlay-${i}`;
+        overlay.innerHTML =
+          '<span class="capture-number"></span><span class="capture-caption">GET READY!</span>';
+
+        slot.appendChild(overlay);
+
+        const retake = document.createElement('button');
+        retake.className = 'retake-btn';
+        retake.textContent = '↻ Foto ulang';
+        retake.disabled = !state.cameraReady || state.shooting;
+        retake.addEventListener('click', () => retakePhoto(i));
+
+        item.append(slot, retake);
+        photoList.appendChild(item);
       }
 
-      /* Ambil semua foto */
-      async function takePhotos() {
-        if (!state.cameraReady || state.shooting) return;
+      const footer = document.createElement('div');
+      footer.className = 'strip-footer';
+      footer.textContent = '✦ VINTAGE BOOTH · MADE WITH LOVE ✦';
+      photoList.appendChild(footer);
 
-        state.shooting = true;
-        shootBtn.disabled = true;
-        downloadBtn.disabled = true;
+      updateCounter();
+    }
 
-        state.photos = Array(totalPhotos()).fill(null);
-        renderSlots();
+    function showSlotCountdown(index, value, caption = 'GET READY!') {
+      const overlay = document.getElementById(`capture-overlay-${index}`);
+      if (!overlay) return;
 
-        try {
-          for (let i = 0; i < totalPhotos(); i++) {
-            setStatus(`Bersiap mengambil foto ${i + 1} dari ${totalPhotos()}...`);
+      overlay.classList.add('active');
+      overlay.querySelector('.capture-number').textContent = value;
+      overlay.querySelector('.capture-caption').textContent = caption;
+    }
 
-            await countdown();
+    function hideSlotCountdown(index) {
+      const overlay = document.getElementById(`capture-overlay-${index}`);
+      if (overlay) overlay.classList.remove('active');
+    }
 
-            captureToSlot(i);
+    /* FILTER KAMERA */
+    function getFilter() {
+      switch (state.filter) {
+        case 'sepia':
+          return 'sepia(0.8) contrast(1.05)';
 
-            setStatus(`Foto ${i + 1} berhasil diambil!`);
+        case 'grayscale':
+          return 'grayscale(1) contrast(1.1)';
 
-            await sleep(500);
-          }
+        case 'vintage':
+          return 'sepia(.45) saturate(.8) contrast(.9) brightness(1.05)';
 
-          setStatus('✨ Semua foto selesai! Photo strip siap disimpan.');
+        case 'warm':
+          return 'sepia(.25) saturate(1.35) brightness(1.04)';
 
-        } catch (error) {
-          console.error(error);
-          setStatus('Terjadi kesalahan saat mengambil foto.');
+        default:
+          return 'none';
+      }
+    }
+
+    /* PREVIEW KAMERA */
+    function drawPreview() {
+      if (!state.cameraReady) return;
+
+      const width = previewCanvas.width;
+      const height = previewCanvas.height;
+
+      previewCtx.clearRect(0, 0, width, height);
+
+      previewCtx.save();
+      previewCtx.filter = getFilter();
+
+      const videoRatio = video.videoWidth / video.videoHeight;
+      const canvasRatio = width / height;
+
+      let sx = 0;
+      let sy = 0;
+      let sw = video.videoWidth;
+      let sh = video.videoHeight;
+
+      if (videoRatio > canvasRatio) {
+        sw = video.videoHeight * canvasRatio;
+        sx = (video.videoWidth - sw) / 2;
+      } else {
+        sh = video.videoWidth / canvasRatio;
+        sy = (video.videoHeight - sh) / 2;
+      }
+
+      previewCtx.translate(width, 0);
+      previewCtx.scale(-1, 1);
+
+      previewCtx.drawImage(
+        video,
+        sx, sy, sw, sh,
+        0, 0, width, height
+      );
+
+      previewCtx.restore();
+
+      state.animationId = requestAnimationFrame(drawPreview);
+    }
+
+    /* AKTIFKAN KAMERA */
+    async function startCamera() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Browser tidak mendukung akses kamera.');
         }
 
-        state.shooting = false;
-        shootBtn.disabled = false;
+        setStatus('Menghubungkan kamera...');
 
-        renderSlots();
-      }
-
-      /* Foto ulang hanya pada slot yang dipilih */
-      async function retakePhoto(index) {
-        if (!state.cameraReady || state.shooting) return;
-
-        state.shooting = true;
-        shootBtn.disabled = true;
-
-        renderSlots();
-
-        setStatus(`Mengambil ulang foto nomor ${index + 1}...`);
-
-        await countdown();
-
-        captureToSlot(index);
-
-        state.shooting = false;
-        shootBtn.disabled = false;
-
-        renderSlots();
-
-        setStatus(`Foto nomor ${index + 1} berhasil diganti!`);
-      }
-
-      /* Menggambar hasil photo strip */
-      async function buildStripCanvas() {
-        const total = totalPhotos();
-
-        const W = CONFIG.stripWidth;
-        const H = Math.round(W * 3 / 4);
-        const P = CONFIG.padding;
-        const G = CONFIG.gap;
-
-        const canvas = document.createElement('canvas');
-
-        canvas.width = W + P * 2;
-        canvas.height =
-          P * 2 +
-          total * H +
-          (total - 1) * G +
-          CONFIG.footerHeight;
-
-        const ctx = canvas.getContext('2d');
-
-        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        gradient.addColorStop(0, '#fffaf0');
-        gradient.addColorStop(1, '#f1dfc5');
-
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = 0; i < total; i++) {
-          const img = new Image();
-
-          await new Promise((resolve, reject) => {
-            img.onload = resolve;
-            img.onerror = reject;
-            img.src = state.photos[i];
-          });
-
-          const y = P + i * (H + G);
-
-          // Foto sudah 4:3, jadi tidak perlu diregangkan lagi
-          ctx.drawImage(img, P, y, W, H);
-
-          ctx.strokeStyle = 'rgba(110, 80, 50, .2)';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(P, y, W, H);
-        }
-
-        ctx.fillStyle = '#92734f';
-        ctx.font = '600 23px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        const footerY =
-          P +
-          total * H +
-          (total - 1) * G +
-          CONFIG.footerHeight / 2;
-
-        ctx.fillText('✦ VINTAGE BOOTH ✦', canvas.width / 2, footerY);
-
-        return canvas;
-      }
-
-      /* Simpan photo strip */
-      async function downloadStrip() {
-        if (state.photos.filter(Boolean).length !== totalPhotos()) return;
-
-        downloadBtn.disabled = true;
-        setStatus('Menyiapkan photo strip...');
-
-        try {
-          const canvas = await buildStripCanvas();
-
-          const link = document.createElement('a');
-          link.download = `vintage-booth-${Date.now()}.png`;
-          link.href = canvas.toDataURL('image/png');
-
-          link.click();
-
-          setStatus('Photo strip berhasil disimpan!');
-
-        } catch (error) {
-          console.error(error);
-          setStatus('Gagal menyimpan gambar.');
-        }
-
-        updateCounter();
-      }
-
-      /* Ulangi semua foto */
-      function resetAll() {
-        if (state.shooting) return;
-
-        state.photos = Array(totalPhotos()).fill(null);
-
-        renderSlots();
-
-        setStatus(
-          state.cameraReady
-            ? 'Silakan mulai foto kembali.'
-            : 'Aktifkan kamera terlebih dahulu.'
-        );
-      }
-
-      /* Ganti jumlah foto */
-      photoCount.addEventListener('change', () => {
-        if (state.shooting) return;
-
-        state.photos = Array(totalPhotos()).fill(null);
-
-        renderSlots();
-
-        setStatus('Jumlah foto berhasil diubah.');
-      });
-
-      /* Ganti filter */
-      document.querySelectorAll('.filter-btn').forEach(button => {
-        button.addEventListener('click', () => {
-          document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.classList.remove('active');
-          });
-
-          button.classList.add('active');
-
-          state.filter = button.dataset.filter || 'none';
-        });
-      });
-
-      activateBtn.addEventListener('click', activateCamera);
-      shootBtn.addEventListener('click', takePhotos);
-      downloadBtn.addEventListener('click', downloadStrip);
-      resetBtn.addEventListener('click', resetAll);
-
-      window.addEventListener('beforeunload', () => {
         if (state.stream) {
           state.stream.getTracks().forEach(track => track.stop());
         }
-      });
 
-      document.getElementById('year').textContent =
-        new Date().getFullYear();
+        state.stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: 'user',
+            width: { ideal: 1280 },
+            height: { ideal: 960 }
+          },
+          audio: false
+        });
 
-      state.photos = Array(totalPhotos()).fill(null);
+        video.srcObject = state.stream;
+
+        await new Promise(resolve => {
+          video.onloadedmetadata = resolve;
+        });
+
+        await video.play();
+
+        previewCanvas.width = 960;
+        previewCanvas.height = 720;
+
+        state.cameraReady = true;
+
+        cameraPlaceholder.classList.add('hidden');
+        captureBtn.disabled = false;
+
+        startCameraBtn.textContent = 'Kamera Aktif';
+
+        renderSlots();
+        drawPreview();
+
+        setStatus('Kamera siap! Senyum dulu ya ♡');
+
+      } catch (error) {
+        console.error(error);
+        setStatus('Kamera tidak dapat diakses. Periksa izin kamera browser.');
+      }
+    }
+
+    /* HITUNG MUNDUR */
+    async function countdown(slotIndex) {
+      const seconds = Number(timerSelect.value);
+
+      for (let i = seconds; i > 0; i--) {
+        countdownDisplay.textContent = i;
+        countdownDisplay.classList.add('show');
+
+        showSlotCountdown(slotIndex, i, 'GET READY!');
+
+        await sleep(1000);
+      }
+
+      countdownDisplay.textContent = '✦';
+      showSlotCountdown(slotIndex, '✦', 'CAPTURING');
+
+      await sleep(350);
+
+      countdownDisplay.classList.remove('show');
+      hideSlotCountdown(slotIndex);
+    }
+
+    /* AMBIL FOTO */
+    function capturePhoto() {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = 1200;
+      canvas.height = 900;
+
+      const videoRatio = video.videoWidth / video.videoHeight;
+      const canvasRatio = canvas.width / canvas.height;
+
+      let sx = 0;
+      let sy = 0;
+      let sw = video.videoWidth;
+      let sh = video.videoHeight;
+
+      if (videoRatio > canvasRatio) {
+        sw = video.videoHeight * canvasRatio;
+        sx = (video.videoWidth - sw) / 2;
+      } else {
+        sh = video.videoWidth / canvasRatio;
+        sy = (video.videoHeight - sh) / 2;
+      }
+
+      ctx.save();
+      ctx.filter = getFilter();
+
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+
+      ctx.drawImage(
+        video,
+        sx, sy, sw, sh,
+        0, 0, canvas.width, canvas.height
+      );
+
+      ctx.restore();
+
+      return canvas.toDataURL('image/jpeg', .92);
+    }
+
+    /* PROSES SEMUA FOTO */
+    async function takePhotos() {
+      if (!state.cameraReady || state.shooting) return;
+
+      state.shooting = true;
+      state.photos = new Array(totalPhotos()).fill(null);
+
+      renderSlots();
+      updateCounter();
+
+      captureBtn.disabled = true;
+      resetBtn.disabled = true;
+
+      setStatus('Sesi foto dimulai...');
+
+      for (let i = 0; i < totalPhotos(); i++) {
+        setStatus(`Bersiap untuk foto ${i + 1} dari ${totalPhotos()}...`);
+
+        await countdown(i);
+
+        const image = capturePhoto();
+        state.photos[i] = image;
+
+        renderSlots();
+
+        setStatus(`Foto ${i + 1} berhasil diambil! ♡`);
+
+        await sleep(500);
+      }
+
+      state.shooting = false;
+
+      captureBtn.disabled = false;
+      resetBtn.disabled = false;
+
       renderSlots();
 
-    })();
+      setStatus('Semua foto berhasil diambil! ✨');
+    }
+
+    /* FOTO ULANG PER SLOT */
+    async function retakePhoto(index) {
+      if (!state.cameraReady || state.shooting) return;
+
+      state.shooting = true;
+
+      captureBtn.disabled = true;
+      resetBtn.disabled = true;
+
+      renderSlots();
+
+      setStatus(`Mengambil ulang foto ${index + 1}...`);
+
+      await countdown(index);
+
+      state.photos[index] = capturePhoto();
+
+      state.shooting = false;
+
+      captureBtn.disabled = false;
+      resetBtn.disabled = false;
+
+      renderSlots();
+
+      setStatus(`Foto ${index + 1} berhasil diperbarui! ♡`);
+    }
+
+    /* RESET FOTO */
+    function resetPhotos() {
+      if (state.shooting) return;
+
+      state.photos = new Array(totalPhotos()).fill(null);
+
+      renderSlots();
+
+      setStatus('Semua foto sudah diulang. Siap berfoto lagi!');
+    }
+
+    /* MEMBUAT KANVAS HASIL DOWNLOAD */
+    function buildStripCanvas() {
+      const total = totalPhotos();
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      const width = 1200;
+      const padding = 70;
+      const gapX = 35;
+      const gapY = 42;
+      const photoWidth = (width - padding * 2 - gapX) / 2;
+      const photoHeight = photoWidth * 3 / 4;
+
+      const rows = Math.ceil(total / 2);
+      const headerHeight = 115;
+      const footerHeight = 100;
+
+      const height =
+        padding +
+        headerHeight +
+        rows * photoHeight +
+        (rows - 1) * gapY +
+        footerHeight +
+        padding;
+
+      canvas.width = width;
+      canvas.height = height;
+
+      /* BACKGROUND */
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, '#fff5e5');
+      gradient.addColorStop(1, '#f0ddc5');
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      /* TEKSTUR */
+      ctx.save();
+      ctx.globalAlpha = .12;
+      ctx.strokeStyle = '#bd9675';
+      ctx.lineWidth = 2;
+
+      for (let x = -height; x < width + height; x += 24) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + height, height);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      /* FRAME LUAR */
+      ctx.strokeStyle = '#d6b995';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(24, 24, width - 48, height - 48);
+
+      ctx.strokeStyle = 'rgba(255,255,255,.8)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(37, 37, width - 74, height - 74);
+
+      /* JUDUL */
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#70533c';
+      ctx.font = 'bold 58px Georgia';
+      ctx.fillText('Vintage Memories', width / 2, padding + 45);
+
+      ctx.fillStyle = '#a58a69';
+      ctx.font = '18px Arial';
+      ctx.fillText('A LITTLE MOMENT TO REMEMBER', width / 2, padding + 78);
+
+      /* FOTO DUA KOLOM */
+      for (let i = 0; i < total; i++) {
+        const image = new Image();
+        image.src = state.photos[i];
+
+        const row = Math.floor(i / 2);
+        let col = i % 2;
+
+        let x = padding + col * (photoWidth + gapX);
+
+        // Jika jumlah foto ganjil, foto terakhir berada di tengah
+        if (total % 2 !== 0 && i === total - 1) {
+          x = (width - photoWidth) / 2;
+        }
+
+        const y =
+          padding +
+          headerHeight +
+          row * (photoHeight + gapY);
+
+        /* BAYANGAN */
+        ctx.fillStyle = 'rgba(105,75,43,.12)';
+        ctx.fillRect(x - 9, y - 9, photoWidth + 18, photoHeight + 18);
+
+        /* KERTAS FOTO */
+        ctx.fillStyle = '#fffdf7';
+        ctx.fillRect(x - 7, y - 7, photoWidth + 14, photoHeight + 14);
+
+        ctx.drawImage(image, x, y, photoWidth, photoHeight);
+
+        /* BORDER FOTO */
+        ctx.strokeStyle = '#d6bd9d';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, photoWidth, photoHeight);
+
+        /* STIKER BINTANG */
+        ctx.font = '42px Georgia';
+        ctx.fillStyle = '#fff8e9';
+        ctx.shadowColor = 'rgba(105,75,43,.3)';
+        ctx.shadowBlur = 5;
+        ctx.fillText('✧', x + 30, y + 48);
+
+        /* STIKER HATI */
+        ctx.font = '38px Georgia';
+        ctx.fillText('♡', x + photoWidth - 38, y + photoHeight - 12);
+
+        ctx.shadowBlur = 0;
+
+        /* TAPE */
+        ctx.save();
+        ctx.translate(x + photoWidth / 2, y - 8);
+        ctx.rotate(-.08);
+        ctx.fillStyle = 'rgba(214,174,126,.55)';
+        ctx.fillRect(-48, -13, 96, 25);
+        ctx.restore();
+      }
+
+      /* DEKORASI BAWAH */
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#b87968';
+      ctx.font = '34px Georgia';
+      ctx.fillText('✿  ♡  ✧  ♡  ✿', width / 2, height - 65);
+
+      ctx.fillStyle = '#927e68';
+      ctx.font = '15px Arial';
+      ctx.fillText('MADE WITH LOVE · VINTAGE BOOTH', width / 2, height - 38);
+
+      /* DEKORASI SUDUT */
+      ctx.font = '55px Georgia';
+      ctx.fillStyle = '#bd806d';
+      ctx.fillText('✧', 70, 95);
+
+      ctx.fillStyle = '#bd965d';
+      ctx.fillText('❀', width - 70, height - 90);
+
+      return canvas;
+    }
+
+    /* DOWNLOAD HASIL */
+    function downloadResult() {
+      if (state.photos.filter(Boolean).length !== totalPhotos()) {
+        return;
+      }
+
+      const canvas = buildStripCanvas();
+      const link = document.createElement('a');
+
+      link.download = 'vintage-booth-memories.png';
+      link.href = canvas.toDataURL('image/png');
+
+      link.click();
+    }
+
+    /* EVENT LISTENER */
+    startCameraBtn.addEventListener('click', startCamera);
+
+    captureBtn.addEventListener('click', takePhotos);
+
+    resetBtn.addEventListener('click', resetPhotos);
+
+    downloadBtn.addEventListener('click', downloadResult);
+
+    photoCount.addEventListener('change', () => {
+      if (state.shooting) return;
+
+      state.photos = new Array(totalPhotos()).fill(null);
+
+      renderSlots();
+
+      setStatus('Jumlah foto berhasil diubah.');
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+        state.filter = button.dataset.filter;
+      });
+    });
+
+    /* TAMPILKAN SLOT SEJAK AWAL */
+    renderSlots();
   </script>
 </body>
 </html>
